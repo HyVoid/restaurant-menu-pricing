@@ -12,7 +12,7 @@ This toolkit turns enterprise-grade restaurant menu pricing architecture into a 
 
 > ### Try the Logic Free in 2 Minutes — Then Own Your Permanent Menu System
 >
-> - 🌐 **[Launch the Free Interactive Browser Sandbox](https://hyvoid.github.io/restaurant-menu-pricing-template/)** *(No signup required — test a single order's size, half-topping, and included-ingredient pricing live in seconds)*
+> - 🌐 **[Launch the Free Interactive Browser Sandbox](https://hyvoid.github.io/restaurant-menu-pricing/)** *(No signup required — test a single order's size, half-topping, and included-ingredient pricing live in seconds)*
 > - 📥 **[Get the Full Offline Excel Menu Master Toolkit (.xlsx)](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template)** *(Your permanent, reusable menu command center: update ingredient costs once, simulate unlimited orders, catch POS errors automatically before going live — one-time purchase, ongoing updates, 30-day no-questions-asked refund)*
 
 ---
@@ -125,7 +125,7 @@ Not sure whether the free browser tool is enough or if you need the full offline
 
 > **Ready to stop wrestling with fragile menu spreadsheets and run your pricing like a seasoned pro?**
 >
-> - 🌐 **[Test Your First Menu Rule in the Free Web Sandbox](https://hyvoid.github.io/restaurant-menu-pricing-template/)**
+> - 🌐 **[Test Your First Menu Rule in the Free Web Sandbox](https://hyvoid.github.io/restaurant-menu-pricing/)**
 > - 📥 **[Download the Complete Offline Excel Toolkit (.xlsx) — Instant Access](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template)**
 
 ---
