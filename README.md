@@ -106,13 +106,6 @@ No macros to enable. No complex formulas to write. Set up your rules once and re
 4. **Step 4: Clear Red Flags & Export Clean POS-Ready Sheets**
    Check the automated **Menu Health Dashboard** to catch any missing prices or broken rules, then export your verified `READY_FOR_POS` table straight into your Toast, Square, Clover, Lightspeed, or custom POS onboarding workflow.
 
-### Preview the Workbook Structure First
-
-Want to inspect the layout, tabs, and clean visual design before downloading? Explore the read-only preview on Google Sheets:
-
-👉 **[View Workbook Preview on Google Sheets](https://docs.google.com/spreadsheets/d/1lgV39qGYJO6mp-5ywQDYXSzAneWu84aM/edit?usp=sharing&ouid=108770714531989318327&rtpof=true&sd=true)**
-
-> **Quick Preview Note:** Because this toolkit uses modern Microsoft Excel dynamic formulas (with zero VBA macros), Google Sheets' preview viewer may display occasional `#NAME?` indicators on certain Excel-native cells. This is strictly a Google Sheets viewer limitation—when you open the downloaded `.xlsx` file in Microsoft Excel, every formula, simulator, and dashboard works cleanly out of the box.
 
 ---
 
