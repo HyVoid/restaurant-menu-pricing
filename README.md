@@ -1,219 +1,237 @@
-# Restaurant Menu Pricing Calculator, Modifier Configuration & POS Staging Toolkit (Excel & Web Template)
+# Restaurant Menu Pricing Calculator, Modifier Configuration & POS Staging Excel Template
+
 <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/45a7c5cb-ec7e-4744-a38b-e705561fe0d6" />
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/Platform-Web%20App%20%2B%20Excel%20Template-2251FF)
-![Tool Type](https://img.shields.io/badge/Tool-Restaurant%20Menu%20Management%20%26%20POS%20Pricing-051C2C)
-![Architecture](https://img.shields.io/badge/Architecture-Formula--Driven%20No--VBA-success)
+![Format: Excel Workbook + Browser Trial](https://img.shields.io/badge/Format-Excel%20Workbook%20%2B%20Browser%20Trial-2251FF)
+![Tool Type: Restaurant Menu Management & POS Pricing](https://img.shields.io/badge/Tool-Restaurant%20Menu%20Management%20%26%20POS%20Pricing-051C2C)
+![Architecture: Formula-Driven No-VBA](https://img.shields.io/badge/Architecture-Formula--Driven%20No--VBA-success)
 
-**Stop guessing extra topping prices, leaking profit on custom orders, or breaking your live POS during menu updates.**
+A **Restaurant Menu Pricing Calculator, Modifier Configuration Database, and Pre-POS Staging Excel Workbook (`.xlsx`)** built for independent restaurants, pizzerias, cafes, QSR operators, POS administrators, and hospitality consultants. It organizes multi-size menus, globally reusable ingredients, recipe-aware included-ingredient pricing, whole- and half-pizza placement multipliers, Min/Max customer selection rules, live order price simulation, and automated POS readiness validation inside one formula-driven, macro-free Microsoft Excel workbook.
 
-This toolkit turns enterprise-grade restaurant menu pricing architecture into a **ready-to-use Excel workbook and free browser sandbox**—built specifically for independent restaurants, pizzerias, cafes, and QSR operators. Manage multi-size menus, calculate half-and-whole pizza topping charges, stop double-charging on included specialty ingredients, validate customer ordering rules, and prepare clean POS import sheets—**with zero coding, zero VBA macros, and no monthly software subscriptions.**
+**Try the workflow:** [Open the Interactive Browser Trial Experience](https://hyvoid.github.io/restaurant-menu-pricing/) — Explore a representative order-pricing workflow in your browser to see how size tiers, half-topping multipliers, and included specialty ingredients interact. This browser trial demonstrates the problem-solving process; it does not include the full 13-worksheet relational Excel architecture, reusable modifier master database, automated QA dashboard, or `READY_FOR_POS` export table.
 
-> ### Try the Logic Free in 2 Minutes — Then Own Your Permanent Menu System
->
-> - 🌐 **[Launch the Free Interactive Browser Sandbox](https://hyvoid.github.io/restaurant-menu-pricing/)** *(No signup required — test a single order's size, half-topping, and included-ingredient pricing live in seconds)*
-> - 📥 **[Get the Full Offline Excel Menu Master Toolkit (.xlsx)](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template)** *(Your permanent, reusable menu command center: update ingredient costs once, simulate unlimited orders, catch POS errors automatically before going live — one-time purchase, ongoing updates, 30-day no-questions-asked refund)*
+**Use the Excel workbench:** [Get the Restaurant Menu Pricing & POS Staging Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template) — Maintain your complete menu locally, update ingredient prices in one place across dozens of items, simulate complex custom orders, and validate POS readiness before uploading to Toast, Square, Clover, Lightspeed, or custom POS systems.
 
 ---
 
-## Why "Simple" Restaurant Menu Pricing Quietly Costs You Money (The Industry Reality)
+## Browser Demo vs. Excel Workbook at a Glance
 
-On the surface, pricing a restaurant menu looks straightforward: pick a dish, add an extra topping, ring up the customer.
+The **Browser Demo** (hosted via GitHub Pages) is a lightweight trial experience that lets you test how size tiers, included ingredients, portion levels, and half-pizza rules calculate a single order before adopting the spreadsheet. The **Excel Workbook (`.xlsx`)** is the complete offline operational system structured across **13 interconnected worksheets** (`00_Param_Config` through `12_Dashboard`) covering master data, relational modifier pricing, selection rules, order simulation, POS export staging, and configuration health monitoring.
 
-In practice, the moment your menu includes **sizes, customizable toppings, specialty items, or combo rules**, pricing stops being a simple list—it becomes a **6-way interaction problem**:
+| Capability / Component | Browser Demo (Trial Experience) | Excel Workbook (`.xlsx`) |
+| :--- | :---: | :---: |
+| **Best For** | Testing how conditional modifier and half-topping pricing rules work on a sample order | Maintaining a complete restaurant menu master, validating custom orders, and staging clean POS imports |
+| **Access & Format** | Free browser walkthrough (no installation or signup required) | Local Microsoft Excel `.xlsx` workbook (available via [Theseus Workshop](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template)) |
+| **Privacy & Offline Use** | Runs in a web browser; use fictional menu items and prices only | Runs offline on your local computer; menu lists, recipes, and pricing strategies stay in your own files |
+| **Save & Multi-Season / Multi-Store Reuse** | Session-based trial only; does not archive store menus | Save permanent local master files and duplicate cleanly for seasonal menus or additional locations |
+| **Centralized Parameters & Tax Rules** | Representative preset rules | Dedicated `00_Param_Config` sheet controlling currency, tax rate, whole/half factors, premium surcharges, and conditional pricing matrix |
+| **Menu & Multi-Size Master Database** | Single-item test selection | Relational `01_Menu_Categories`, `02_Menu_Items`, and `03_Item_Sizes` tables with unique composite keys |
+| **Reusable Modifier Library & 6-Way Pricing** | Representative calculation demo | Full `04_Modifier_Groups`, `05_Modifiers`, and `06_Modifier_Pricing` engine deriving Whole, Left, and Right prices automatically |
+| **Included Specialty Ingredients & Min/Max Rules** | Basic preview | Dedicated `07_Default_Modifiers`, `08_Group_Assignment`, and `09_Selection_Rules` controlling category/item inheritance and order guardrails |
+| **Interactive Order Price Simulator** | Representative single-order preview | Dedicated `10_Order_Test` validating selections, portion levels, placement, tax, and rule compliance |
+| **POS Export Staging & Health Dashboard** | — | Dedicated `11_POS_Export` (`READY_FOR_POS` vs. `HOLD_CHECK_ERROR`) and `12_Dashboard` anomaly monitor |
+| **Formula Transparency & Macro-Free Design** | Fixed web interface | Inspectable native modern Excel formulas (`LET`, `FILTER`, `XLOOKUP`, `COUNTIFS`, `UNIQUE`, `SUMIFS`); zero VBA macros |
 
-1. **Product & Size Tier:** Small, Medium, and Large dishes don't use the same amount of ingredients.
-2. **Included Recipe vs. Paid Add-On:** A Hawaiian Pizza already includes ham and pineapple in its base price; a Create-Your-Own pizza does not.
-3. **Portion Intensity:** *Light*, *Normal*, *Extra*, and *Double* should not trigger the same charge.
-4. **Fractional Placement:** A topping on the *Left Half* or *Right Half* of a pizza uses half the ingredients—but still requires kitchen prep.
-5. **Standard vs. Premium Tiers:** Extra mushrooms and extra steak/shrimp have completely different food-cost impacts.
-6. **Ordering Guardrails & Tax:** Required choices (crust, cook temp) and maximum topping caps must hold true *before* an order reaches the kitchen.
-
-### The DIY Spreadsheet Trap (Why Knowing the Principle Isn't Enough)
-
-Most restaurant owners *understand* these rules in their head. The trap happens when you try to manage them inside a regular spreadsheet or directly inside your POS backend:
-
-- **When you fix one rule by hand, another quietly breaks.** You raise the price of mozzarella on Pizzas, forget to update it on Calzones and Subs, and bleed margin for months.
-- **Specialty items trigger "Double-Charging" or "Free Food" leaks.** Either your POS charges a customer *again* for standard pepperoni already included in a Meat Lover's Pizza (causing checkout complaints and abandoned online orders), or you mark toppings free to stop complaints—and give away double portions at a loss.
-- **Half-and-half toppings turn into cashier guesswork.** Without a clear proportional rule, staff either overcharge full-pizza rates (upsetting regulars) or arbitrarily cut prices in half without covering labor.
-- **Errors only show up during Friday night rush.** Typing unverified prices straight into Toast, Square, Clover, or Lightspeed means your *customers* become your quality testers.
-
-**You don't need a $3,000 menu consultant or another monthly SaaS bill to run pricing like a major chain.** You just need the right underlying structure—already built, connected, and stress-tested for you.
+*Note: Current pricing, licensing, and delivery details for the Excel workbook are listed on the [official product page](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template).*
 
 ---
 
-## How Pro-Level Menu Architecture Works (5 Blind Spots This Toolkit Solves Automatically)
+## What It Helps You Track
 
-*(Written in plain English for owners and managers—no advanced Excel or technical background required.)*
+Whenever a menu combines multiple sizes, customizable toppings, specialty recipes, and online ordering rules, flat spreadsheets and ad-hoc POS edits quickly drift out of sync. This workbook connects your menu structure, pricing rules, and validation checks to solve six recurring operational problems:
 
-### 1. Fix the "Update Once, Miss Five Places" Leak (Single Source of Truth)
-- **The Blind Spot:** When wholesale bacon or cheese jumps 20%, normal spreadsheets force you to hunt down "Extra Bacon" across Burgers, Salads, Sandwiches, and Pizzas. Miss one tab, and your margin disappears.
-- **How This Toolkit Solves It:** You enter every ingredient and modifier **once** in a central library. Whether it appears on 3 items or 60 items, updating its price in one cell updates every connected menu item and test order automatically.
-
-### 2. End the "Specialty Item Double-Charge" Trap (Recipe-Aware Conditional Pricing)
-- **The Blind Spot:** Flat spreadsheets treat every topping selection as a brand-new purchase. They cannot tell the difference between *"keep the pineapple that comes on a Hawaiian Pizza"* ($0.00 extra) and *"add Extra pineapple"* (paid upgrade).
-- **How This Toolkit Solves It:** You tag each specialty dish's built-in ingredients once. The workbook automatically charges **$0.00** for standard included portions and applies the exact size-adjusted upgrade fee only when a customer asks for **Extra** or **Double**.
-
-### 3. Eliminate Half-Pizza & Size Guesswork (Proportional Pricing Rules)
-- **The Blind Spot:** Manually calculating Small/Medium/Large × Whole/Left/Right prices across 25 toppings creates hundreds of error-prone rows.
-- **How This Toolkit Solves It:** Set one global rule—such as *"Half-pizza topping = 50% or 60% of whole-pizza rate."* The workbook derives every Left-Half, Right-Half, and Whole price automatically across every size.
-
-### 4. Block Impossible Orders Before They Hit the Kitchen (Min/Max Guardrails)
-- **The Blind Spot:** Customers skip required options (like crust or side dish) or stack 10 free sauces on an online order because a POS constraint was missed during setup.
-- **How This Toolkit Solves It:** Define clear Minimum, Maximum, and Required rules at the modifier-group level. The built-in simulator immediately flags invalid combinations before your menu ever goes live.
-
-### 5. "Crash-Test" Your Menu Before Touching Your Live POS (Pre-POS Validation)
-- **The Blind Spot:** Most independent restaurants check menu accuracy *only* by scanning names and base prices—missing unpriced sizes, broken modifier links, or wrong tax totals until live orders fail.
-- **How This Toolkit Solves It:** An automated QA dashboard highlights missing prices, broken IDs, and rule conflicts in red, separating clean **`READY_FOR_POS`** rows from items that still need fixing.
-
-### Quick Pain-Point to Solution Map
-
-| Everyday Restaurant Headache | What Happens Without a Structured System | What This Toolkit Does Automatically |
-|---|---|---|
-| **Scattered Menu Lists & Size Prices** | Prices live across old PDFs, paper notes, and messy POS CSVs. | Organizes categories, dishes, and Small/Med/Large prices in one clean master workbook. |
-| **Supplier Price Hikes** | Manually editing dozens of menu rows leads to missed updates and margin leaks. | Change an ingredient price once; every linked dish and combo recalculates instantly. |
-| **Specialty Dish Overcharging** | Customers get billed twice for toppings already included in the base recipe. | Separates built-in default ingredients ($0) from paid Extra/Double upgrades automatically. |
-| **Half-and-Half Pizza Math** | Cashiers guess left/right topping fees, slowing checkout and hurting trust. | Applies your global fractional rule to compute penny-accurate half and whole charges. |
-| **Broken POS Online Orders** | Missing required options or broken modifier caps cause kitchen chaos. | Enforces Min/Max rules and simulates real receipts before POS upload. |
-| **Stressful POS Launches** | Incomplete prices go live and trigger register disputes during peak hours. | Flags every missing price or broken link on a visual health dashboard before export. |
+| User Question / Menu Management Pain Point | What the Workbook Handles | Result or Decision Supported |
+| :--- | :--- | :--- |
+| **How do we organize multi-size dishes without repeating rows across files?** | Separates categories (`01_Menu_Categories`), products (`02_Menu_Items`), and sizes (`03_Item_Sizes`) with unique `Item_ID\|Size_ID` composite keys. | Maintains one clean menu master where adding a size or updating availability stays structured across the entire workbook. |
+| **How do we update an ingredient price across 30+ menu items without missing one?** | Stores each ingredient once in `05_Modifiers` and links modifier groups at either category or item level (`08_Group_Assignment`). | Updating one modifier price in `06_Modifier_Pricing` cascades automatically to every linked dish and test order. |
+| **How do we stop double-charging customers for included specialty ingredients?** | Maps built-in specialty toppings in `07_Default_Modifiers` and applies the conditional pricing matrix in `00_Param_Config`. | Charges $\$0.00$ for standard included portions (`Normal` / `Light`) and applies upgrade fees only when customers select `Extra` or `Double`. |
+| **How do we price Whole, Left-Half, and Right-Half toppings consistently?** | Derives Left-Half and Right-Half charges from Whole-portion rates using centralized placement factors (`00_Param_Config` & `06_Modifier_Pricing`). | Eliminates cashier guesswork and produces penny-accurate half-and-whole pricing across every size tier. |
+| **How do we prevent invalid custom orders from reaching the kitchen?** | Enforces Minimum, Maximum, Required, and Multi-Select rules in `09_Selection_Rules` and checks them inside `10_Order_Test`. | Catches missing required choices (e.g., crust or side) and uncapped free add-ons before menu launch. |
+| **How do we verify menu completeness before uploading to a live POS?** | Audits master-data links, missing size prices, and rule conflicts in `12_Dashboard` and gates `11_POS_Export`. | Separates clean `READY_FOR_POS` records from `HOLD_CHECK_ERROR` items before pushing updates to Toast, Square, Clover, or Lightspeed. |
 
 ---
 
-## See the Difference in Action: Real Order Pricing Example
+## Quick Start Workflow
 
-Imagine a customer orders a **Large Hawaiian Pizza ($18.00)**—which already includes **Ham** and **Pineapple**—and asks for **Extra Pineapple on the Left Half only**.
-*(Whole-pizza pineapple add-on = $2.00 | Half-pizza factor = 0.50 | Sales tax = 8%)*
+The workbook uses a structured relational workflow—**Global Parameters -> Master Data -> Relationship & Selection Rules -> Simulation, QA & POS Export**—so you can configure and validate a menu in four steps:
 
-| Pricing Method | What Happens Behind the Scenes | Final Bill | Business Impact |
-|---|---|---|---|
-| **Typical DIY Sheet / Misconfigured POS** | Fails to recognize Pineapple is already included, OR ignores the "Left Half" placement and charges a full $2.00 (or $4.00) add-on. | **$21.60 – $23.76** | Customer feels overcharged at checkout; trust erodes or online cart is abandoned. |
-| **Manual Cashier Guesswork** | Staff waives the charge to avoid doing mental math on "included + extra + left half." | **$19.44** | You silently give away food cost on high-margin upgrades every single shift. |
-| **This Menu Pricing Toolkit** | Recognizes Pineapple is included (Normal = $0.00), detects **Extra** upgrade, applies **Left Half** factor (`$2.00 * 0.50 = $1.00`), and adds 8% tax. | **$20.52** | **Exact to the penny.** Fair to the customer, profitable for you, verified before POS upload. |
+### Step 1: Configure Store-Wide Pricing Rules (`00_Param_Config`)
 
----
+Set your currency symbol, local sales tax rate, Left-Half / Right-Half / Whole pricing factors (e.g., $0.50$ or $0.60$ for half-pizza toppings), premium modifier surcharge, warning thresholds, and conditional pricing multipliers for included versus non-included ingredients.
 
-## From Messy Menu to POS-Ready in 4 Simple Steps
+### Step 2: Populate Categories, Dishes, Sizes & Reusable Modifiers (`01`–`06`)
 
-No macros to enable. No complex formulas to write. Set up your rules once and reuse the workbook season after season:
+Enter or paste your menu hierarchy into `01_Menu_Categories`, `02_Menu_Items`, and `03_Item_Sizes`. Build your reusable modifier groups (`04_Modifier_Groups`), ingredients (`05_Modifiers`), and base modifier prices by size and portion (`06_Modifier_Pricing`).
 
-1. **Step 1: Set Your Store's Global Rules (2 Minutes)**
-   Enter your currency, local sales tax rate, half-topping multiplier (e.g., `0.50` or `0.60`), and premium upcharge settings once on the `Parameters` tab.
-2. **Step 2: Paste or Enter Your Menu & Ingredients**
-   List your categories, dishes, sizes, and reusable topping/modifier library—or paste directly from an existing POS CSV export.
-3. **Step 3: Tag Included Specialty Ingredients & Simulate Real Orders**
-   Mark which toppings come standard on specialty items, assign modifier groups, and run real customer scenarios inside the **Order Price Simulator** (testing sizes, left/right halves, extras, and tax).
-4. **Step 4: Clear Red Flags & Export Clean POS-Ready Sheets**
-   Check the automated **Menu Health Dashboard** to catch any missing prices or broken rules, then export your verified `READY_FOR_POS` table straight into your Toast, Square, Clover, Lightspeed, or custom POS onboarding workflow.
+### Step 3: Map Specialty Ingredients, Assign Rules & Simulate Orders (`07`–`10`)
 
+Tag standard built-in ingredients for specialty dishes in `07_Default_Modifiers`, attach modifier groups at category or product level in `08_Group_Assignment`, and set Min/Max/Required guardrails in `09_Selection_Rules`. Then run real customer scenarios inside `10_Order_Test`—checking sizes, Left/Right placement, `Extra` upgrades, rule compliance, and post-tax totals.
+
+### Step 4: Resolve Red Flags & Stage Clean POS Imports (`12_Dashboard` & `11_POS_Export`)
+
+Review `12_Dashboard` to clear any flagged configuration anomalies (missing size prices, invalid IDs, empty categories, or conflicting Min/Max rules). Once all checks pass, use the standardized `READY_FOR_POS` rows in `11_POS_Export` to prepare your POS upload.
+
+> **Browser Demo vs. Full Excel Scope:** You can test a simplified version of Step 3's single-order calculation (size, included status, portion, half-placement, and tax) in the [Interactive Browser Trial Experience](https://hyvoid.github.io/restaurant-menu-pricing/). Full 13-sheet master-data management, category/item inheritance, Min/Max rule validation, `12_Dashboard` monitoring, and `11_POS_Export` staging require the [Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template).
 
 ---
 
-## DIY Spreadsheets vs. Free Web Sandbox vs. Full Excel Toolkit
+## The Business Logic & Methodology
 
-Not sure whether the free browser tool is enough or if you need the full offline Excel workbook? Here is an honest breakdown:
+### The Industry Logic Behind Restaurant Modifier Pricing (and 5 Costly Blind Spots)
 
-| Capability | Homemade Excel / CSV | Free Browser Sandbox (Included Here) | Full Offline Excel Toolkit (`.xlsx`) |
-|---|---|---|---|
-| **Best Use Case** | Simple 1-size menus with no modifiers | Quick 2-minute live test of pricing logic | Permanent, reusable menu master & POS prep system |
-| **Handles 6-Way Modifier Collisions** *(Size + Tier + Included + Extra + Half + Tax)* | ❌ Prone to silent formula errors | ✅ Single-session demo | ✅ **Full automated engine across your entire menu** |
-| **Save & Reuse Your Restaurant's Full Menu** | ⚠️ Manual version chaos | ❌ Does not permanently save store history | ✅ **100% offline permanent master file (.xlsx)** |
-| **Update Ingredient Costs Across 50+ Items at Once** | ❌ Manual copy-paste | ❌ Session-only | ✅ **One-cell update recalculates everything** |
-| **Automated POS Error & Readiness Dashboard** | ❌ Errors found during live service | ⚠️ Basic test view | ✅ **Full QA audit & `READY_FOR_POS` export tab** |
-| **Multi-Season / Multi-Store Reusability** | ❌ Start over or risk breaking links | ❌ Not designed for archive | ✅ **Duplicate cleanly for seasonal menus or new locations** |
-| **Cost & Risk** | Hours of trial-and-error + hidden margin leaks | **Free** | **Small one-time purchase · Ongoing updates · 30-day refund guarantee** |
+> **Core Principle:** As soon as a menu includes sizes, customizable toppings, specialty recipes, and fractional placements, menu pricing stops being a flat list—it becomes a **six-way interaction model** (Product & Size, Included vs. Add-On Status, Portion Intensity, Placement, Ingredient Tier, and Selection Guardrails/Tax). Managing that model with static cells almost guarantees margin leaks or checkout errors.
 
-> **Ready to stop wrestling with fragile menu spreadsheets and run your pricing like a seasoned pro?**
->
-> - 🌐 **[Test Your First Menu Rule in the Free Web Sandbox](https://hyvoid.github.io/restaurant-menu-pricing/)**
-> - 📥 **[Download the Complete Offline Excel Toolkit (.xlsx) — Instant Access](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template)**
+Independent restaurants and pizzerias repeatedly encounter five costly blind spots when maintaining menus in ad-hoc spreadsheets or editing directly inside a live POS backend:
+
+#### 1. The "Update Once, Miss Five Places" Blind Spot
+
+* **What happens in practice:** Wholesale cheese, bacon, or protein costs jump, so a manager updates "Extra Bacon" on the Burgers tab and forgets to update it on Pizzas, Salads, Sandwiches, and Breakfast Bowls.
+* **Why the common approach fails:** Flat menu sheets duplicate the same ingredient name and price across dozens of independent rows with no central master record.
+* **The consequence:** Outdated add-on prices silently erode food-cost margins across unedited categories for months.
+* **How this workbook addresses it:** `05_Modifiers` and `06_Modifier_Pricing` establish a Single Source of Truth for every reusable ingredient, linked to dishes via `08_Group_Assignment` so one price update propagates automatically.
+
+#### 2. The "Specialty Item Double-Charge" Blind Spot
+
+* **What happens in practice:** A customer orders a Large Hawaiian Pizza ($\$18.00$, which already includes Ham and Pineapple) and asks for **Extra Pineapple on the Left Half**. A misconfigured flat rule either charges the customer for standard pineapple all over again or bills a full whole-pizza add-on ($\$2.00$–$\$4.00$); alternatively, staff waive the charge entirely to avoid mental math.
+* **Why the common approach fails:** Basic spreadsheets treat every modifier click as a net-new purchase, unable to distinguish keeping an included ingredient ($\$0.00$) from upgrading an included ingredient (`Extra` or `Double`).
+* **The consequence:** Overcharging erodes customer trust and causes abandoned online carts; waiving upgrades silently gives away high-margin food cost every shift.
+* **How this workbook addresses it:** `07_Default_Modifiers` tags each specialty dish's built-in ingredients, and the conditional pricing matrix in `00_Param_Config` pairs inclusion status with portion level—charging $\$0.00$ for `Normal`/`Light` included portions and applying the configured multiplier only on `Extra`/`Double` upgrades.
+
+#### 3. The "Half-Pizza & Size Matrix Explosion" Blind Spot
+
+* **What happens in practice:** A pizzeria with 25 toppings across 3 sizes (Small, Medium, Large) and 3 placements (Whole, Left, Right) tries to maintain hundreds of manually typed price cells—or lets cashiers estimate half-topping fees at the register.
+* **Why the common approach fails:** Maintaining independent fixed prices per placement breaks down as soon as base topping prices change, while informal cashier math produces inconsistent bills.
+* **The consequence:** Customers receive inconsistent totals across shifts, and seasonal price updates take hours of tedious hand editing.
+* **How this workbook addresses it:** `00_Param_Config` stores centralized Left-Half, Right-Half, and Whole factors (e.g., $0.50$ or $0.60$), allowing `06_Modifier_Pricing` to derive fractional prices automatically from whole-portion rates across every size.
+
+#### 4. The "Impossible Kitchen Ticket" Blind Spot
+
+* **What happens in practice:** An online order arrives in the kitchen missing a required crust selection or stacked with ten free sauces because a Min/Max modifier constraint was missed or conflicted during POS entry.
+* **Why the common approach fails:** Without structured group-level constraints checked against active modifiers, invalid combinations slip straight into live ordering channels.
+* **The consequence:** Kitchen delays, staff callbacks to customers, voided tickets, and wasted food.
+* **How this workbook addresses it:** `09_Selection_Rules` governs Minimum, Maximum, Required, and Multi-Select rules per modifier group, flagging logical conflicts (such as a required group with $\text{Min} = 0$ or $\text{Max}$ exceeding active modifiers) before deployment.
+
+#### 5. The "Customers as QA Testers" Blind Spot
+
+* **What happens in practice:** A manager scans dish names and base prices in a CSV and sends it straight to POS onboarding—discovering during Friday night rush that Medium sizes lack prices, a modifier group is disabled, or tax math is off.
+* **Why the common approach fails:** Visual spot-checking catches typos in item names, not broken relational IDs across categories, sizes, default recipes, and modifier rules.
+* **The consequence:** Register disputes, failed online checkouts, and emergency POS edits during peak service hours.
+* **How this workbook addresses it:** `12_Dashboard` monitors anomalies across five master and rule sheets, and `11_POS_Export` gates every product-size record with `READY_FOR_POS` versus `HOLD_CHECK_ERROR`.
+
+#### Illustrative Order Comparison: Large Hawaiian Pizza + Extra Pineapple (Left Half)
+
+*Illustrative assumptions:* Large Hawaiian Pizza base price $= \$18.00$ (includes Ham and Pineapple), Whole-pizza Pineapple add-on $= \$2.00$, Left-Half factor $= 0.50$, Included + Extra multiplier $= 1.00$, Sales tax $= 8.00\%$.
+
+| Pricing Approach | What Happens in Calculation | Final Total | Operational Effect |
+| :--- | :--- | :---: | :--- |
+| **Misconfigured Flat Rule** | Ignores included status or ignores Left-Half placement, charging a full $\$2.00$ or $\$4.00$ add-on | $\$21.60\text{–}\$23.76$ | Customer feels overcharged; checkout friction or cart abandonment |
+| **Informal Cashier Waiver** | Staff skips the upgrade charge to avoid mental math on included + extra + half | $\$19.44$ | Unbilled ingredient cost leaks margin shift after shift |
+| **This Workbook (`10_Order_Test`)** | Recognizes Pineapple as included (`Normal` $= \$0.00$), applies `Extra` multiplier ($1.00$) and Left-Half factor ($\$2.00 \times 0.50 = \$1.00$), then adds $8\%$ tax | **$\$20.52$** | Consistent, verifiable checkout total validated prior to POS upload |
 
 ---
 
-## Who This Toolkit Is Built For (And Who It's Not For)
+### Why Understanding Modifier Pricing Is Easy — But Applying It Yourself Breaks Down
 
-Designed for practical hospitality operators who want **professional-grade operational control without enterprise software costs**:
+Every restaurant operator understands conceptually that included toppings should not be billed twice and half-toppings should cost less than whole toppings. Implementing those rules accurately inside a DIY spreadsheet breaks down because six variables must remain synchronized across every menu edit:
 
-- **Independent Pizzeria & Restaurant Owners** (`Pizza Menu Pricing Calculator & Topping Spreadsheet`)
-  Finally lock down exact half-pizza, whole-pizza, size-upgrade, and specialty-item pricing—so you protect margins and walk into every price update feeling confident and organized.
-- **QSR, Cafe & Fast-Casual Operators** (`Multi-Size Restaurant Menu Management Template`)
-  Keep complex build-your-own bowls, burgers, sandwiches, and combo add-ons clean and consistent across seasons or multiple units in one zero-bloat Excel file.
-- **POS Onboarding & Menu Administrators** (`Restaurant POS Menu Staging & Import Checklist`)
-  Stage, clean, and verify raw menu data before touching Toast, Square, Clover, Lightspeed, or custom POS databases—catching missing prices and broken Min/Max rules before launch day.
-- **Hospitality Consultants & Menu Engineers** (`Menu Engineering & Modifier Architecture Toolkit`)
-  Hand clients an audit-ready, transparent menu pricing workbook instead of messy static lists, and demonstrate exact checkout totals live during client reviews.
+| Interacting Factor | What Goes Wrong in a DIY Spreadsheet / Manual Process | How This Workbook Handles It |
+| :--- | :--- | :--- |
+| **Product-to-Size Relational Integrity** | Adding a new size expands horizontal columns across the product table or creates unlinked rows with missing base prices. | Separates `02_Menu_Items` from `03_Item_Sizes` using composite `Item_ID\|Size_ID` lookup keys validated by `12_Dashboard`. |
+| **Reusable Modifiers Across Categories** | Copying topping lists onto every dish sheet creates duplicate spellings and missed updates when food costs rise. | Centralizes ingredients in `05_Modifiers` and attaches `04_Modifier_Groups` at either `Category` or `Item` scope in `08_Group_Assignment`. |
+| **Conditional Included vs. Extra Logic** | Nested ad-hoc `IF()` formulas quickly turn unreadable and fail when combining `Included` / `Not Included` with `Light`, `Normal`, `Extra`, and `Double`. | Uses a clean composite lookup table (`00_Param_Config!E3:J10`) paired with `07_Default_Modifiers` (`Item_ID\|Mod_ID`) to return exact multipliers. |
+| **Size × Portion × Placement Matrix** | Typing hundreds of fixed Whole/Left/Right cells by hand causes silent drift whenever whole-portion prices change. | Derives Whole, Left, and Right prices in `06_Modifier_Pricing` dynamically from centralized factors in `00_Param_Config`. |
+| **Selection Guardrails vs. Active Count** | Disabling out-of-stock toppings leaves modifier groups with `Max` limits exceeding active options or empty required groups. | Cross-checks `04_Modifier_Groups` active counts (`COUNTIFS`) against `09_Selection_Rules` Min/Max limits and flags conflicts automatically. |
+| **Pre-POS Readiness Gating** | Exporting an entire spreadsheet directly into a POS imports broken or incomplete rows alongside clean items. | Uses dynamic `FILTER` and `XLOOKUP` logic in `11_POS_Export` to extract available items and label each row `READY_FOR_POS` or `HOLD_CHECK_ERROR`. |
 
-**Who this toolkit is NOT designed for:**
-If you need a live point-of-sale register, credit card payment processor, kitchen display system (KDS), live raw-inventory depletion tracker, or FDA nutrition label generator, you need a dedicated POS/ERP software platform. This toolkit is your **pre-POS menu pricing command center, order simulator, and quality-assurance layer**—built so that whatever POS you use runs with clean, profitable, error-free menu data.
+### Everyday DIY Spreadsheets vs. This Workbook
+
+An organized manager can maintain a small one-size menu with no modifiers in a basic spreadsheet. Once sizes, toppings, specialty recipes, and POS onboarding enter the picture, the workflow differences become substantial:
+
+| Real-World Challenge | Common DIY Spreadsheet / Direct POS Editing | How This Workbook Handles It |
+| :--- | :--- | :--- |
+| **Supplier Cost & Price Updates** | Manually hunting through scattered tabs or clicking through dozens of POS screens one item at a time. | Updates reusable modifier prices once in `06_Modifier_Pricing` and cascades changes across all linked items and test orders. |
+| **Testing Complex Custom Orders** | Guessing totals in your head or ringing test tickets directly on a live register after publishing changes. | Simulates multi-modifier, half-and-whole, included-ingredient, and tax calculations offline in `10_Order_Test`. |
+| **Enforcing Ordering Rules** | Discovering missing required options or uncapped add-ons only after live customer orders confuse the kitchen. | Documents and validates Min, Max, Required, and Multi-Select constraints in `09_Selection_Rules` before POS configuration. |
+| **POS Launch & Seasonal Rollovers** | Sending unverified CSVs to POS support or rebuilding menus from scratch for seasonal changes and new stores. | Audits configuration health in `12_Dashboard`, outputs clean `11_POS_Export` staging records, and duplicates cleanly for new seasons or locations—while leaving final POS field mapping and platform verification under your team's control. |
 
 ---
 
-## Technical Details & Workbook Architecture
+## Who Uses It & Supported Scenarios
+
+### Intended Users
+
+* **Independent Pizzeria & Restaurant Owners:** Standardize multi-size, half-and-whole, and specialty-recipe pricing so staff and online menus charge consistently without leaking margin.
+* **QSR, Cafe & Fast-Casual Operators:** Manage build-your-own bowls, burgers, sandwiches, coffee customizations, and combo modifiers in one reusable offline master file.
+* **POS Onboarding & Menu Administrators:** Stage, clean, simulate, and QA-check menu tables before uploading into Toast, Square, Clover, Lightspeed, or custom POS databases.
+* **Hospitality Consultants & Menu Engineers:** Deliver transparent, auditable menu pricing architectures and demonstrate exact order totals live during client reviews.
+
+### Supported Scenarios
+
+* **Pizza & Specialty Dish Modifier Pricing:** Handling built-in default toppings (`$0` normal / paid `Extra`), Left/Right half placement multipliers, and Standard vs. Premium ingredient surcharges.
+* **Pre-Launch POS Menu Staging:** Cleaning categories, sizes, modifier assignments, and Min/Max selection rules prior to a new POS rollout or platform migration.
+* **Seasonal Menu & Supplier Inflation Updates:** Updating shared ingredient pricing centrally and verifying all downstream totals before updating live menus.
+* **Multi-Unit Menu Standardization:** Duplicating one validated master workbook across additional locations with localized tax rates or store-specific pricing adjustments.
+
+### Scope Boundaries & Limitations
+
+This workbook is an **offline pre-POS menu pricing database, order simulator, and configuration QA staging tool** in Microsoft Excel. Out of the box, it is **not** intended as:
+
+* A live point-of-sale (POS) register, credit card payment processor, or kitchen display system (KDS).
+* A live raw-inventory depletion tracker, vendor purchase-order ERP, or FDA nutrition-label generator.
+* A direct API connector to Toast, Square, Clover, or Lightspeed (validated `11_POS_Export` records must be formatted or mapped according to your target POS provider's import template, and platform-specific POS behavior must be verified in your POS environment).
+* **Excel Version Requirement:** Relies on modern Excel dynamic-array functions (`LET`, `FILTER`, `XLOOKUP`, `COUNTIFS`, `UNIQUE`, `SUMIFS`, and `#` spill references). Requires **Microsoft 365** or **Excel 2021+ / Excel 2024** (desktop or web); Excel 2016, Excel 2019, and earlier versions without dynamic arrays are not supported.
+
+---
+
+## Technical Details
 
 <details>
-<summary>For Excel practitioners, technical reviewers, and developers — expand to inspect the 13-sheet architecture, data flow, formulas, and validation rules.</summary>
+<summary><strong>For Excel practitioners, technical reviewers, and collaborators — expand to inspect the 13-sheet architecture, data flow, worked calculation, formulas, and validation rules</strong></summary>
 
-### Workbook Architecture
+### Workbook Architecture (13 Worksheets Across 5 Functional Modules)
 
-The toolkit is designed as a relational menu configuration database and pricing-validation engine rather than a collection of independent menu spreadsheets.
-
-Its architecture follows three principles:
-
-1. **Single Source of Truth:** Each category, product, size, modifier, and pricing rule has a designated master-data location.
-2. **Reusable Relationships:** Menu items inherit modifier groups through category-level or item-level assignments instead of duplicating configuration records.
-3. **Automated Validation and Output:** Dynamic formulas connect the master data, calculate customer prices, detect configuration errors, and generate standardized POS export records.
-
-The workbook contains five functional modules and 13 worksheets.
+The toolkit is designed as a relational menu configuration database and pricing-validation engine built around three principles: (1) Single Source of Truth for master records, (2) reusable category- and item-level modifier relationships, and (3) automated formula-driven validation and POS staging.
 
 #### 1. Global Parameters & Pricing Rules
 
 | Worksheet | Responsibility |
-|---|---|
-| `00_Param_Config` | Centralizes currency, tax rate, whole/half pricing factors, premium modifier surcharges, operational thresholds, status indicators, and conditional pricing rules. |
-
-This worksheet is the global control layer. Pricing assumptions and business status identifiers are maintained centrally instead of being embedded as fixed values in individual calculation formulas.
+| :--- | :--- |
+| `00_Param_Config` | Centralizes currency, sales tax rate, whole/half pricing factors, premium modifier surcharges, warning thresholds, status identifiers (`B3:B14`), and the conditional pricing matrix (`E3:J10`). |
 
 #### 2. Menu Product Master Data
 
 | Worksheet | Responsibility |
-|---|---|
-| `01_Menu_Categories` | Maintains menu categories, subcategories, display order, and category availability. |
-| `02_Menu_Items` | Stores individual product identities, descriptions, category relationships, product types, and availability. |
-| `03_Item_Sizes` | Stores size-specific product prices and connects each size to its parent menu item. |
-
-The separation between product identity and size-specific pricing prevents the product master from expanding horizontally every time a new size or pricing option is introduced.
+| :--- | :--- |
+| `01_Menu_Categories` | Maintains categories, subcategories, display order, active status, and active product counts. |
+| `02_Menu_Items` | Stores product identities, descriptions, category links, product types, and availability flags. |
+| `03_Item_Sizes` | Stores size-specific base prices connected to parent menu items via composite `Item_ID\|Size_ID` keys. |
 
 #### 3. Reusable Modifiers & Multi-Dimensional Pricing
 
 | Worksheet | Responsibility |
-|---|---|
-| `04_Modifier_Groups` | Defines customer-facing modifier groups and their operational scope. |
-| `05_Modifiers` | Maintains globally reusable ingredients and modifier identities. |
-| `06_Modifier_Pricing` | Stores modifier prices by product size and portion level, with whole/left/right placement calculations. |
-
-The same ingredient can be reused across multiple products without creating separate copies of its master record.
+| :--- | :--- |
+| `04_Modifier_Groups` | Defines customer-facing modifier groups, active modifier counts, and linked selection rules. |
+| `05_Modifiers` | Maintains globally reusable ingredient and modifier master records. |
+| `06_Modifier_Pricing` | Stores modifier pricing by `Modifier ID + Size ID + Selection Type`, deriving Whole, Left, and Right placement prices from centralized factors. |
 
 #### 4. Relationship Mapping & Selection Constraints
 
 | Worksheet | Responsibility |
-|---|---|
-| `07_Default_Modifiers` | Maps specialty products to their included ingredients and default quantities. |
-| `08_Group_Assignment` | Assigns modifier groups at either category level or individual product level. |
-| `09_Selection_Rules` | Controls minimum selections, maximum selections, required groups, and multiple-selection permissions. |
-
-This module determines which modifier groups apply to each product and whether the resulting customer selection configuration is logically valid.
+| :--- | :--- |
+| `07_Default_Modifiers` | Maps specialty products to their built-in included ingredients (`Item_ID\|Mod_ID`) and default quantities. |
+| `08_Group_Assignment` | Assigns modifier groups at either `Category` or `Item` scope. |
+| `09_Selection_Rules` | Governs Minimum selections, Maximum selections, Required flags, and Multi-Select permissions per group. |
 
 #### 5. Order Simulation, POS Export & Monitoring
 
 | Worksheet | Responsibility |
-|---|---|
-| `10_Order_Test` | Simulates customer selections and calculates final prices while checking selection-rule compliance. |
-| `11_POS_Export` | Generates a standardized list of available products, sizes, prices, modifier summaries, and synchronization status. |
-| `12_Dashboard` | Summarizes menu health, configuration anomalies, product availability, and POS readiness. |
+| :--- | :--- |
+| `10_Order_Test` | Simulates customer selections, evaluates selection-rule compliance, and computes pre-tax and post-tax customer prices. |
+| `11_POS_Export` | Dynamically filters available product-size records with base prices, modifier summaries, and `READY_FOR_POS` / `HOLD_CHECK_ERROR` status. |
+| `12_Dashboard` | Summarizes six operational KPIs: Active Categories, Available Items (`C4`), Reusable Modifiers, Pricing Rules Count, Total Config Anomalies (`F4`), and POS Ready Items (`G4`). |
 
-#### Data Flow
-
-The complete data flow follows this sequence:
+### Data Flow
 
 ```text
 GLOBAL PARAMETERS
@@ -225,9 +243,9 @@ MENU MASTER DATA                 MODIFIER MASTER DATA
        |                        05_Modifiers
 02_Menu_Items                   06_Modifier_Pricing
        |                               |
-03_Item_Sizes                           |
-       |                                |
-       +---------------+----------------+
+03_Item_Sizes                          |
+       |                               |
+       +---------------+---------------+
                        |
                        v
              RELATIONSHIP & RULES
@@ -242,296 +260,85 @@ MENU MASTER DATA                 MODIFIER MASTER DATA
          Test       Export
           |            |             |
           v            v             v
-       Price QA    POS Update    Configuration
+       Price QA    POS Staging   Configuration
                                   Monitoring
 ```
 
-### Decision Framework
+### Browser Trial Architecture vs. Excel Workbook
 
-The toolkit is built around four operational decisions.
+The GitHub Pages trial (`https://hyvoid.github.io/restaurant-menu-pricing/`) provides a client-side interactive walkthrough of single-order pricing (size tier, included-ingredient logic, portion level, half-placement multiplier, and sales tax). It does not replicate the 13-worksheet relational Excel schema, reusable modifier database, `08_Group_Assignment` inheritance, `09_Selection_Rules` conflict checking, `12_Dashboard` anomaly counters, or `11_POS_Export` staging output.
 
-| Decision | Information Required | Decision Outcome |
-| --- | --- | --- |
-| What can be sold? | Category, product, size, and availability records. | Identifies the valid menu structure and available product configurations. |
-| What should customers pay? | Base price, modifier pricing, included ingredients, portion quantities, placement, and tax. | Determines the calculated customer price for a specific order configuration. |
-| What can customers select? | Modifier assignments, group membership, required status, and minimum/maximum selection limits. | Identifies valid and invalid ordering configurations. |
-| Is the menu ready for POS synchronization? | Master-data integrity, pricing completeness, modifier relationships, and validation status. | Separates records ready for export from records requiring correction. |
+### Illustrative Calculation Walkthrough
 
-The framework distinguishes three different types of information:
-
-- **Product facts:** What the restaurant sells and which sizes are available.
-- **Commercial rules:** How ingredients, quantities, and placement affect the selling price.
-- **Operational constraints:** Which selections are permitted and whether the configuration is ready for deployment.
-
-This separation prevents a product description, a pricing assumption, and an ordering restriction from being treated as interchangeable data.
-
-### Three Common Pricing & Configuration Traps (Technical View)
-
-#### Trap 1 — Charging Twice for Ingredients Already Included
-
-The decision: Set a specialty pizza's customer price based on its listed ingredients.
-
-The unnoticed flaw: A conventional modifier calculation adds the standard topping price regardless of whether that topping is already included in the specialty product.
-
-Consider a Hawaiian Pizza with ham and pineapple included in its base price.
-
-| Customer Selection | Incorrect Treatment | Correct Treatment |
-| --- | --- | --- |
-| Normal ham | Adds a topping charge | No additional charge |
-| Light pineapple | Adds a topping charge | No additional charge |
-| Extra ham | Adds a topping charge without considering inclusion | Applies the configured extra-quantity pricing rule |
-| Extra pineapple | Uses the standard modifier price without checking inclusion | Applies the configured extra-quantity pricing rule |
-
-The `07_Default_Modifiers` mapping identifies included ingredients. The conditional pricing rules then determine the applicable multiplier based on inclusion status and selected portion type.
-
-#### Trap 2 — Treating Half-Pizza Toppings as Independent Fixed Prices
-
-The decision: Charge the same modifier price regardless of whether a topping covers the entire pizza or only one half.
-
-For example, assume a whole-pizza topping costs $2.00.
-
-| Placement | Incorrect Price | Correct Price |
-| --- | --- | --- |
-| Whole | $2.00 | $2.00 |
-| Left | $2.00 | $1.00 |
-| Right | $2.00 | $1.00 |
-
-The corrected approach derives left- and right-half prices from the whole-price reference using centralized pricing factors.
-
-#### Trap 3 — Treating POS Menu Readiness as a Data Entry Task
-
-The decision: Send the latest menu spreadsheet to the POS provider after updating product prices.
-
-A product may have a base price but still contain a missing size record, an invalid category relationship, an unavailable modifier group, missing default ingredient mappings, or inconsistent minimum and maximum selection rules.
-
-| Review Approach | Risk | Corrected Approach |
-| --- | --- | --- |
-| Check whether the product name exists. | Incomplete products appear ready. | Validate product identity and category relationships. |
-| Check whether a base price exists. | Some available sizes remain unpriced. | Validate each configured product-size combination. |
-| Check whether modifier groups are listed. | Invalid or empty groups may reach the POS. | Validate group membership and selection constraints. |
-| Export the entire menu. | Errors are transferred to the POS configuration. | Export eligible records and review synchronization status. |
-
-### Worked Calculation Walkthrough
-
-Scenario: Testing a Large Hawaiian Pizza with Extra Pineapple on the Left Half.
-
-| Input | Value |
-| --- | --- |
-| Product | Hawaiian Pizza |
-| Size | Large |
-| Base Price | $18.00 |
-| Included Ingredients | Ham, Pineapple |
-| Selected Modifier | Pineapple |
-| Selected Quantity | Extra |
-| Placement | Left |
-| Whole Modifier Price | $2.00 |
-| Left Half Factor | 0.50 |
-| Sales Tax | 8.00% |
+*Scenario:* Large Hawaiian Pizza ($\$18.00$ base price; Ham and Pineapple included) with **Extra Pineapple** on the **Left Half** (Whole modifier price $= \$2.00$, Left-Half factor $= 0.50$, Sales tax $= 8.00\%$):
 
 ```text
-Step 1: Identify included status -> Pineapple = Included
-Step 2: Look up multiplier for (Included + Extra) -> 1.00
+Step 1: Check 07_Default_Modifiers -> Pineapple = Included
+Step 2: Look up 00_Param_Config multiplier for (Included + Extra) -> 1.00
 Step 3: Apply placement factor -> $2.00 * 0.50 = $1.00
-Step 4: Additional Charge -> $1.00 * 1.00 = $1.00
+Step 4: Modifier Upcharge -> $1.00 * 1.00 = $1.00
 Step 5: Pre-Tax Total -> $18.00 + $1.00 = $19.00
-Step 6: Final Customer Price (8% tax) -> $19.00 * 1.08 = $20.52
+Step 6: Final Price (8.00% tax) -> ROUND($19.00 * 1.08, 2) = $20.52
 ```
-
-Actual results depend on your restaurant's own pricing matrix, modifier prices, and tax settings.
 
 ### Formula Reference
 
-The workbook uses native Excel dynamic-array functions to maintain relationships between menu records, calculate prices, and generate validation outputs.
+Core native Excel functions used: `LET`, `FILTER`, `XLOOKUP`, `COUNTIF`, `COUNTIFS`, `UNIQUE`, `SUM`, `SUMIFS`, `IF`, `AND`, `OR`, `ROUND`, `AVERAGEIFS`, and dynamic spill (`#`) references.
 
-Core functions include:
+*(Note: Some status/warning text strings in the documented reference formulas below reflect implementation labels and should match the language/labels of the delivered workbook.)*
 
-| Function | Purpose |
-|---|---|
-| `LET` | Names intermediate calculations and keeps complex formulas readable. |
-| `FILTER` | Extracts valid records and dynamically generates output lists. |
-| `XLOOKUP` | Retrieves related product, category, modifier, and pricing information. |
-| `COUNTIF` / `COUNTIFS` | Counts records and checks selection or configuration conditions. |
-| `UNIQUE` | Generates distinct category and product identifiers. |
-| `SUM` / `SUMIFS` | Aggregates modifier charges and business values. |
-| `IF` / `AND` / `OR` | Applies pricing conditions and validation rules. |
-| `ROUND` | Controls monetary calculation precision. |
-| `AVERAGEIFS` | Calculates category-level average starting prices. |
+#### 1. Global Parameters (`00_Param_Config`)
 
-#### 1. Global Parameters — `00_Param_Config`
+| Cell | Parameter | Purpose |
+| :--- | :--- | :--- |
+| `B3` / `B4` | Currency Symbol / Sales Tax Rate | Presentation label and post-tax customer total calculation |
+| `B5` / `B6` / `B7` | Left Half / Right Half / Whole Factors | Derive placement-adjusted modifier pricing from whole rates |
+| `B8` | Premium Modifier Surcharge | Configured premium ingredient adjustment |
+| `B9` / `B10` | Modifier Group & High Price Warning Thresholds | Anomaly detection bounds |
+| `B11` / `B12` | POS Export Availability Baseline / Default Active Status | Filtering baseline across active items and export views |
+| `B13` / `B14` | Included Status / Standard Modifier Tier | Keys for conditional pricing matrix (`E3:J10`) |
 
-**Static configuration parameters**
-
-| Parameter | Reference | Purpose |
-|---|---|---|
-| Currency Symbol | `B3` | Controls monetary presentation. |
-| Sales Tax Rate | `B4` | Calculates final customer prices. |
-| Left Half Factor | `B5` | Calculates left-half modifier prices. |
-| Right Half Factor | `B6` | Calculates right-half modifier prices. |
-| Whole Factor | `B7` | Controls whole-portion pricing. |
-| Premium Modifier Surcharge | `B8` | Provides the configured premium pricing adjustment. |
-| Modifier Group Warning Threshold | `B9` | Flags excessive modifier-group assignments. |
-| High Price Warning Threshold | `B10` | Identifies unusually high product prices. |
-| POS Export Availability Baseline | `B11` | Defines the status used for POS export filtering. |
-| Default Active Status | `B12` | Centralizes the active-status identifier. |
-| Included Status | `B13` | Identifies default included ingredients. |
-| Standard Modifier Tier | `B14` | Identifies the standard modifier tier. |
-
-**Conditional pricing matrix**
-
-The `E3:J10` area maintains the conditional pricing rules, combining Included Status Condition, Selection Type Condition, and Pricing Multiplier Result via a composite lookup key.
-
-#### 2. Menu Master Data — `01_Menu_Categories`, `02_Menu_Items`, `03_Item_Sizes`
-
-**Category hierarchy** (`01_Menu_Categories!H3`):
+#### 2. Master Data & Relationship Formula Patterns
 
 ```excel
+' Category hierarchy (01_Menu_Categories!H3)
+=LET(cat_name, FILTER(B3:B100, E3:E100<>""), sub_name, FILTER(F3:F100, E3:E100<>""), cat_name & " > " & sub_name)
+
+' Active product count by subcategory (01_Menu_Categories!I3)
+=LET(sub_ids, FILTER(E3:E100, E3:E100<>""), COUNTIFS('02_Menu_Items'!D3:D500, sub_ids, '02_Menu_Items'!G3:G500, '00_Param_Config'!$B$12))
+
+' Category status check (01_Menu_Categories!J3)
+=LET(cat_active, FILTER(D3:D100, E3:E100<>""), item_cnt, I3#, IF(cat_active<>'00_Param_Config'!$B$12, "⏸️ 已停用", IF(item_cnt=0, "⚠️ 空分类预警", "✅ 正常")))
+
+' Composite keys
+' 03_Item_Sizes:         =Item_ID & "|" & Size_ID
+' 07_Default_Modifiers:  =LET(itm_ids, FILTER(A3:A1000, A3:A1000<>""), mod_ids, FILTER(B3:B1000, A3:A1000<>""), itm_ids & "|" & mod_ids)
+
+' Active modifier count per group (04_Modifier_Groups!F3)
+=LET(grp_ids, FILTER(A3:A100, A3:A100<>""), COUNTIFS('05_Modifiers'!B3:B500, grp_ids, '05_Modifiers'!E3:E500, '00_Param_Config'!$B$12))
+
+' Group selection-rule lookup (04_Modifier_Groups!G3)
+=LET(grp_ids, FILTER(A3:A100, A3:A100<>""), XLOOKUP(grp_ids, '09_Selection_Rules'!A3:A100, '09_Selection_Rules'!B3:B100, -1))
+```
+
+#### 3. Order Simulation (`10_Order_Test`), POS Export (`11_POS_Export`) & Health Monitor (`12_Dashboard`)
+
+```excel
+' Order Simulator (10_Order_Test)
+' E3 (Product Name): =XLOOKUP(B3, '02_Menu_Items'!A3:A500, '02_Menu_Items'!B3:B500 & " (" & '02_Menu_Items'!F3:F500 & ")", "⚠️ 请选择有效商品ID")
+' E4 (Base Size Price): =XLOOKUP(B3 & "|" & B4, '03_Item_Sizes'!F3#, '03_Item_Sizes'!D3:D1000, 0)
+' E5 (Modifier Upcharge): =SUM(J10#)
+' E6 (Pre-Tax Total): =E4 + E5
+' E7 (Post-Tax Total): =ROUND(E6 * (1 + '00_Param_Config'!$B$4), 2)
+
+' Dynamic Available Items for POS Export (11_POS_Export!A3)
 =LET(
-    cat_name, FILTER(B3:B100, E3:E100<>""),
-    sub_name, FILTER(F3:F100, E3:E100<>""),
-    cat_name & " > " & sub_name
+    sz_itm_ids, FILTER('03_Item_Sizes'!A3:A1000, '03_Item_Sizes'!A3:A1000<>""),
+    itm_avail, XLOOKUP(sz_itm_ids, '02_Menu_Items'!A3:A500, '02_Menu_Items'!G3:G500, "No"),
+    FILTER(sz_itm_ids, itm_avail = '00_Param_Config'!$B$11)
 )
-```
 
-**Active product count by subcategory** (`01_Menu_Categories!I3`):
-
-```excel
-=LET(
-    sub_ids, FILTER(E3:E100, E3:E100<>""),
-    COUNTIFS(
-        '02_Menu_Items'!D3:D500, sub_ids,
-        '02_Menu_Items'!G3:G500, '00_Param_Config'!$B$12
-    )
-)
-```
-
-**Category configuration status** (`01_Menu_Categories!J3`):
-
-```excel
-=LET(
-    cat_active, FILTER(D3:D100, E3:E100<>""),
-    item_cnt, I3#,
-    IF(cat_active <> '00_Param_Config'!$B$12, "⏸️ 已停用",
-        IF(item_cnt = 0, "⚠️ 空分类预警", "✅ 正常")
-    )
-)
-```
-
-**Product-size composite key** (`03_Item_Sizes`):
-
-```excel
-=Item_ID & "|" & Size_ID
-```
-
-#### 3. Modifier Master Data & Pricing — `04_Modifier_Groups`, `05_Modifiers`, `06_Modifier_Pricing`
-
-**Active modifier count** (`04_Modifier_Groups!F3`):
-
-```excel
-=LET(
-    grp_ids, FILTER(A3:A100, A3:A100<>""),
-    COUNTIFS(
-        '05_Modifiers'!B3:B500, grp_ids,
-        '05_Modifiers'!E3:E500, '00_Param_Config'!$B$12
-    )
-)
-```
-
-**Modifier group selection-rule lookup** (`04_Modifier_Groups!G3`):
-
-```excel
-=LET(
-    grp_ids, FILTER(A3:A100, A3:A100<>""),
-    XLOOKUP(
-        grp_ids,
-        '09_Selection_Rules'!A3:A100,
-        '09_Selection_Rules'!B3:B100,
-        -1
-    )
-)
-```
-
-`06_Modifier_Pricing` maintains pricing by `Modifier ID + Size ID + Selection Type`, deriving Whole, Left, and Right prices from centralized pricing factors.
-
-#### 4. Default Ingredients & Relationship Mapping — `07_Default_Modifiers`, `08_Group_Assignment`, `09_Selection_Rules`
-
-**Default modifier lookup key** (`07_Default_Modifiers!E3`):
-
-```excel
-=LET(
-    itm_ids, FILTER(A3:A1000, A3:A1000<>""),
-    mod_ids, FILTER(B3:B1000, A3:A1000<>""),
-    itm_ids & "|" & mod_ids
-)
-```
-
-**Product name reference** (`07_Default_Modifiers!F3`):
-
-```excel
-=LET(
-    itm_ids, FILTER(A3:A1000, A3:A1000<>""),
-    XLOOKUP(
-        itm_ids,
-        '02_Menu_Items'!A3:A500,
-        '02_Menu_Items'!B3:B500,
-        "❌ 商品ID无效"
-    )
-)
-```
-
-**Modifier name reference** (`07_Default_Modifiers!G3`):
-
-```excel
-=LET(
-    mod_ids, FILTER(B3:B1000, A3:A1000<>""),
-    XLOOKUP(
-        mod_ids,
-        '05_Modifiers'!A3:A500,
-        '05_Modifiers'!C3:C500,
-        "❌ 配料ID无效"
-    )
-)
-```
-
-`08_Group_Assignment` supports both `Category`-level and `Item`-level assignments, while `09_Selection_Rules` governs Min, Max, Required, and Multi-Select constraints.
-
-#### 5. Customer Price Simulation — `10_Order_Test`
-
-- **Selected product name (`E3`):** `=XLOOKUP(B3, '02_Menu_Items'!A3:A500, '02_Menu_Items'!B3:B500 & " (" & '02_Menu_Items'!F3:F500 & ")", "⚠️ 请选择有效商品ID")`
-- **Base size price (`E4`):** `=XLOOKUP(B3 & "|" & B4, '03_Item_Sizes'!F3#, '03_Item_Sizes'!D3:D1000, 0)`
-- **Total modifier upcharge (`E5`):** `=SUM(J10#)`
-- **Pre-tax customer price (`E6`):** `=E4+E5`
-- **Final customer price including tax (`E7`):** `=ROUND(E6 * (1 + '00_Param_Config'!$B$4), 2)`
-
-#### 6. POS Export — `11_POS_Export`
-
-Dynamically filters available products (`A3`) and outputs product names (`B3`), size names (`D3`), base prices (`E3`), modifier summaries, and POS readiness status (`READY_FOR_POS` vs. `HOLD_CHECK_ERROR`).
-
-```excel
-=LET(
-    sz_itm_ids,
-    FILTER(
-        '03_Item_Sizes'!A3:A1000,
-        '03_Item_Sizes'!A3:A1000<>""
-    ),
-    itm_avail,
-    XLOOKUP(
-        sz_itm_ids,
-        '02_Menu_Items'!A3:A500,
-        '02_Menu_Items'!G3:G500,
-        "No"
-    ),
-    FILTER(
-        sz_itm_ids,
-        itm_avail = '00_Param_Config'!$B$11
-    )
-)
-```
-
-#### 7. Dashboard & Configuration Monitoring — `12_Dashboard`
-
-Tracks six operational KPIs: Total Active Categories, Total Available Items (`C4`), Total Reusable Modifiers, Total Pricing Rules Count, Total Config Anomalies (`F4`), and POS Ready Item Count (`G4`).
-
-```excel
+' Total Configuration Anomalies (12_Dashboard!F4)
 =COUNTIF('02_Menu_Items'!M3#, "❌*")
 + COUNTIF('03_Item_Sizes'!I3#, "❌*")
 + COUNTIF('04_Modifier_Groups'!I3#, "❌*")
@@ -542,54 +349,78 @@ Tracks six operational KPIs: Total Active Categories, Total Available Items (`C4
 ### Validation Rules
 
 | Field / Area | Validation Rule | Error Behavior |
-| --- | --- | --- |
-| Category & Subcategory IDs | Must be unique and valid. | Invalid relationships are flagged. |
-| Active / Availability Flags | Must match configured Yes/No status baseline. | Invalid status affects filtering and health checks. |
-| Item ID & Item Size | Must be unique and reference valid parent records. | Missing or duplicate records are flagged. |
-| Base Price | Must be present and within configured warning thresholds. | Missing or anomalous prices block POS readiness. |
-| Modifier Group & Modifier IDs | Must be unique and linked to active groups. | Lookup errors are flagged. |
-| Modifier Pricing Matrix | Must include required size and portion pricing records. | Incomplete matrices require correction. |
-| Default Modifier Mapping | Product/modifier IDs must exist with no duplicate pairs. | Invalid or duplicate mappings are flagged. |
-| Assignment Scope (`Category` / `Item`) | Must match valid scope placeholder rules. | Invalid scope assignments are flagged. |
-| Selection Limits (Min / Max / Required) | Required groups must have Min > 0; Max cannot exceed active modifiers. | Logical conflicts are flagged. |
-| Order Simulator Inputs | Must use valid product, size, portion (`Light`/`Normal`/`Extra`/`Xxtra`), and placement (`Whole`/`Left`/`Right`). | Invalid selections trigger warnings. |
-| POS Export Gate | All product and size-price checks must pass. | `HOLD_CHECK_ERROR` replaces `READY_FOR_POS`. |
+| :--- | :--- | :--- |
+| Category & Subcategory IDs | Must be unique and valid | Invalid relationships flagged |
+| Active / Availability Flags | Must match configured status baseline (`00_Param_Config`) | Invalid flags affect filtering and health counts |
+| Item ID & Item Size | Unique IDs referencing valid parent records | Missing or duplicate records flagged |
+| Base Price | Present and within configured warning thresholds | Missing or anomalous prices block `READY_FOR_POS` |
+| Modifier Group & Modifier IDs | Unique and linked to active modifier groups | Lookup failures flagged |
+| Modifier Pricing Matrix | Complete size and portion pricing records | Incomplete entries require correction |
+| Default Modifier Mapping | Valid product/modifier IDs with no duplicate pairs | Invalid or duplicate pairs flagged |
+| Assignment Scope (`Category` / `Item`) | Matches valid scope placeholder rules | Invalid scope assignments flagged |
+| Selection Limits (Min / Max / Required) | Required groups must have $\text{Min} > 0$; $\text{Max}$ cannot exceed active modifiers | Logical conflicts flagged |
+| Order Simulator Inputs | Valid product, size, portion (`Light`/`Normal`/`Extra`/`Xxtra`), and placement (`Whole`/`Left`/`Right`) | Invalid selections trigger warnings |
+| POS Export Gate | All product and size-price checks must pass | `HOLD_CHECK_ERROR` replaces `READY_FOR_POS` |
 
-Important operational distinction: The validation layer checks the configured relationships and business rules represented in the workbook. It does not independently verify whether a specific POS provider accepts every exported field or supports every pricing behavior.
+*Scope note:* The validation layer verifies relationships and rules represented inside the workbook; it does not independently confirm whether a specific third-party POS platform supports every custom pricing rule or CSV schema.
+
+### Software Compatibility Note
+
+Because the workbook relies on modern Excel dynamic-array functions (`LET`, `FILTER`, `XLOOKUP`, `UNIQUE`, `COUNTIFS`, `SUMIFS`, and `#` spill references), **Microsoft 365** or **Excel 2021+ / Excel 2024** (desktop or Excel for the Web) is required. Legacy versions (Excel 2016, Excel 2019, and earlier) without dynamic-array support are not compatible.
 
 </details>
 
 ---
 
-## About Theseus Workshop — Pro-Level Workflows, Built for Everyday Operators
+## Questions, Feedback & Ongoing Product Updates
 
-Most small business owners and independent operators don't struggle because they lack work ethic—they struggle because enterprise-level operational methods are usually locked behind expensive consultants or bloated monthly software.
+This product is maintained and improved through practical use and user feedback. If you use the tool, you can ask questions, suggest improvements, report issues, or follow product updates through the links below:
 
-**[Theseus Workshop](https://theseusworkshop.com)** was built with one simple mission: **turn professional industry cognition into affordable, ready-to-use Excel tools that anyone can run on day one.**
+- **Questions & workflow fit:** [Ask a question](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
+- **Ideas & improvements:** [Suggest an improvement](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
+- **Report a bug or issue:** Use the **Report a bug** issue form under this repository's **Issues** tab *(include your workbook version, Excel version, affected worksheet or workflow step, expected vs. actual result, and reproducible steps)*
+- **Product updates & changelog:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
 
-- **Built for real decisions, not textbook theory:** Every workbook encodes the cross-factor edge cases that usually trip up DIY spreadsheets.
-- **Continuously maintained & refined:** As our core tools grow with real operator feedback, we keep fixing edge-case bugs and polishing workflows to earn your long-term trust.
-- **One practical ecosystem across your business:** Beyond restaurant & hospitality menu engineering, Theseus Workshop builds ready-to-use Excel decision toolkits for **Cash Flow Management, Supply Chain & Inventory, Lean Production, Construction, and Compliance**—helping lean teams solve big operational headaches for a fraction of the cost.
-
-👉 **[Explore All Business Decision Toolkits at Theseus Workshop](https://theseusworkshop.com)**
+*Privacy & data handling reminder: Share synthetic or adequately de-identified examples only. Do not publish raw workbooks, POS exports, login credentials, customer orders, payment data, proprietary recipes, supplier contracts, or confidential cost sheets in public GitHub issues or discussions. Use fictional menu items and prices. For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone—test with synthetic data whenever uncertain.*
 
 ---
 
-## Questions, Feedback & Product Updates
+## About Theseus Workshop
 
-We actively improve this toolkit based on real-world restaurant workflows, edge cases, and operator feedback:
+**Practical industry frameworks, simplified into everyday Excel tools.**
 
-- **Questions & usage help:** [Open a discussion](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
-- **Workflow ideas & feature requests:** [Share an idea](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
-- **Ongoing product updates & fixes:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
-- **Report a bug:** Use the **Report a bug** issue form in this repository (include the workbook version, affected tab/workflow, expected vs. actual result, and reproducible steps).
+Theseus Workshop turns established business and operational logic into practical, lightweight decision tools. Our focus is to make useful analysis accessible through familiar spreadsheets, with clear workflows and without unnecessary software complexity.
 
-## Privacy & Data Handling Notice
+- **Get this tool:** [Restaurant Menu Pricing & POS Staging Excel Workbook](https://theseusworkshop.com/l/dznbyd?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=restaurant-menu-pricing-template)
+- **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
 
-Please use synthetic or de-identified examples when reporting issues. Do not publish raw workbooks, POS exports, login details, customer orders, payment data, proprietary recipes, supplier contracts, or confidential cost sheets in public GitHub issues or discussions. Use fictional menu items and prices.
+### Companion Tools
 
-For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone. When uncertain, test with synthetic data only.
+If you are managing cafe/restaurant profitability, operational audits, or dynamic pricing guardrails alongside menu configuration, these adjacent tools cover related hospitality workflows:
+
+- **[Flora-Pastry-Coffee-Shop-Operating-Control-System](https://github.com/HyVoid/Flora-Pastry-Coffee-Shop-Operating-Control-System)** — Connects recipe costing, daily sales, inventory consumption, and operating expenses into a unified cafe and foodservice profitability framework.
+- **[Caf-audit-tool-for-efficient-reviews](https://github.com/HyVoid/Caf-audit-tool-for-efficient-reviews)** — Converts structured cafe operational observations into a weighted diagnostic score, financial leakage estimate, and prioritized corrective action list.
+- **[food-manufacturing-cost-calculator-excel](https://github.com/HyVoid/food-manufacturing-cost-calculator-excel)** — Allocates labor, utilities, overhead, and ingredient costs to each product SKU for unit-level food production economics.
+- **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Governs pricing adjustments through configurable analytical guardrails to prevent unnecessary revenue volatility.
+
+---
 
 ## License
 
-This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for the complete license terms.
+The files in this repository are licensed under the **Apache License 2.0**.
+
+See the [LICENSE](LICENSE) file for the complete license terms. You are free to use, modify, and distribute repository materials covered by this license in accordance with its terms. If packaged Excel deliverables downloaded via external store listings specify additional or separate terms, refer to the license documentation included with that package.
+
+---
+
+## Stay Connected with Theseus Workshop
+
+This workbook is part of a wider collection of practical tools for recurring business decisions. **Theseus Workshop** turns established business and industry logic into straightforward Excel tools that everyday operators can use—without unnecessary software complexity.
+
+If you would like to hear about new tools, practical workflow ideas, and updates from our work, you are welcome to follow along *(completely optional)*:
+
+1. **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
+2. **Read the Journal:** [learn the magic here](https://blog.theseusworkshop.com/)
+3. **subscribe to our latest updates:** [let's see what's cool next](https://theseusworkshop.com/subscribe)
+
+Thank you again for being part of **Theseus Workshop**. We hope this workbook makes your menu planning and POS updates clearer, smoother, and more rewarding.
