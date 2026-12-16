@@ -400,7 +400,7 @@ If you are managing cafe/restaurant profitability, operational audits, or dynami
 
 - **[Flora-Pastry-Coffee-Shop-Operating-Control-System](https://github.com/HyVoid/Flora-Pastry-Coffee-Shop-Operating-Control-System)** — Connects recipe costing, daily sales, inventory consumption, and operating expenses into a unified cafe and foodservice profitability framework.
 - **[Caf-audit-tool-for-efficient-reviews](https://github.com/HyVoid/Caf-audit-tool-for-efficient-reviews)** — Converts structured cafe operational observations into a weighted diagnostic score, financial leakage estimate, and prioritized corrective action list.
-- **[food-manufacturing-cost-calculator-excel](https://github.com/HyVoid/food-manufacturing-cost-calculator-excel)** — Allocates labor, utilities, overhead, and ingredient costs to each product SKU for unit-level food production economics.
+- **[food-manufacturing-cost-calculator](https://github.com/HyVoid/food-manufacturing-cost-calculator)** — Allocates labor, utilities, overhead, and ingredient costs to each product SKU for unit-level food production economics.
 - **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Governs pricing adjustments through configurable analytical guardrails to prevent unnecessary revenue volatility.
 
 ---
